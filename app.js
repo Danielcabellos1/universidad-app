@@ -518,6 +518,7 @@ const V = {
       <div class="agenda"><b>Mis temas: ${mios.length} de ${META}</b>
       <p class="sm mut">Marca «Lo estudio» en los ${META} temas que vas a preparar. El tribunal saca 4 al azar y eliges uno: con ${META} temas, 9 de cada 10 veces sale alguno tuyo. Tu sesión de FOL irá primero a tus temas.</p>
       ${mios.length < conLecciones.length ? `<button class="lnk" data-a="marcar-lecciones">Marcar los ${conLecciones.length} que ya tienen lecciones</button>` : ""}
+      ${mios.length ? `<button class="lnk" data-a="copiar-temas">Copiar mis temas para Claude</button><span class="sm mut" id="ct" aria-live="polite"></span>` : ""}
       <button class="lnk" data-a="ir" data-id="${f === "mios" ? "temario" : "temario--mios"}">${f === "mios" ? "Ver los 69" : "Ver solo mis temas"}</button></div>
       <p>Marca cómo llevas cada tema. Las lecciones de la web solo cubren algunos. Los títulos están abreviados: el texto oficial es el del <a href="${link(U.SRC.temario.u)}" target="_blank" rel="noopener">temario del BOE</a>.</p>
       <div class="balance"><span>Dominados <b>${cuenta.dominado}</b></span><span>En estudio <b>${cuenta.estudio}</b></span><span>Sin empezar <b>${cuenta.sin}</b></span></div>
@@ -587,7 +588,7 @@ const V = {
     const ids = [], l = { src: U.SRC, fecha: U.FECHA }, gen = Object.keys(D).filter(k => k.startsWith("g-"));
     app.innerHTML = `<div class="les"><h1>Fuentes</h1><p style="margin:14px 0 26px">Cada apunte lleva un número con su fuente. Lo que no la tiene se queda fuera. Los ejemplos son inventados y lo dicen.</p>
     <h2>Llévalo al libro electrónico</h2><p style="margin:8px 0 14px">Un EPUB con las ${Object.keys(U.L).length + gen.length} lecciones que hay ahora mismo, con sus fuentes y soluciones.</p><button class="btn" data-a="epub">Crear mi libro</button><p class="sm mut" id="ep" style="margin-top:10px" aria-live="polite"></p>
-    <h2 style="margin-top:44px">Copia de seguridad</h2><p style="margin:8px 0 14px">Descarga todo tu progreso en un archivo y guárdalo en tu Drive. Si algún día lo pierdes, cárgalo aquí.</p><div class="g2"><button class="btn" data-a="exportar">Descargar mi progreso</button><label class="btn sec" for="imp">Cargar una copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div><button class="lnk" data-a="copiar">Copiar el progreso como texto</button><p class="sm mut" id="cs" aria-live="polite"></p>
+    <h2 style="margin-top:44px">Copia de seguridad</h2><p style="margin:8px 0 14px">Descarga todo tu progreso en un archivo y guárdalo en tu Drive. Si algún día lo pierdes, cárgalo aquí.</p><div class="g2"><button class="btn" data-a="exportar">Descargar mi progreso</button><label class="btn sec" for="imp">Cargar una copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div><button class="lnk" data-a="copiar">Copiar el progreso como texto</button><p class="sm mut" id="cs" aria-live="polite"></p>${!window.claude && typeof navigator !== "undefined" && "serviceWorker" in navigator ? `<h2 style="margin-top:44px">Versión de la app</h2><p style="margin:8px 0 14px">Si te digo que hay una mejora, toca aquí y la tendrás al momento. Tu progreso no se toca.</p><button class="btn sec" data-a="actualizar">Actualizar ahora</button>` : ""}
     <h2 style="margin-top:44px">Cómo estudiar</h2><p>En Practicar puedes recuperar fallos, recordar sin opciones y resolver casos con pistas. <a href="PLATAFORMAS.md" target="_blank" rel="noopener">Ver las técnicas y los estudios consultados</a></p><p>Intenta recordar antes de leer. Resuelve un caso y responde a tres preguntas. Repasa los días 1, 3, 7 y 21. Al completar tres lecciones de una carrera se activa su examen semanal.</p><a class="lnk" href="METODOLOGIA.md" target="_blank" rel="noopener">Leer las siete técnicas y sus fuentes</a>${U.M.map(a => apunte(a, l, ids)).join("")}
     <h2 style="margin:44px 0 10px">Todas las fuentes</h2><ul class="rows">${[...new Map(Object.values(U.SRC).map(s=>[s.u+s.w,s])).values()].map(s => `<li><span><a href="${link(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a><br><span class="mut sm">${esc(s.w)}</span></span><span class="mut sm">${esc(s.k)} · ${esc(U.FECHA)}</span></li>`).join("")}</ul></div>`;
   },
@@ -826,7 +827,12 @@ document.addEventListener("click", e => {
   else if (["leccion", "nivel", "prep", "examen", "repaso"].includes(a)) ir(a + "--" + id);
   else if (a === "oir") ir("oir");
   else if (a === "epub") libro();
+  else if (a === "copiar-temas") { const O = window.Oposicion, txt = "Mis temas de FOL (" + misTemas().length + "): " + misTemas().sort((x,y)=>x-y).map(n => n + ". " + O.temas[n-1].t).join(" · ");
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { $("#ct").textContent = "Copiado. Pégalo en tu chat con Claude."; }, () => { $("#ct").textContent = txt; }); }
   else if (a === "marcar-lecciones") { new Set(Object.values(U.L).filter(l => l.c === "fol" && l.topic).map(l => l.topic)).forEach(n => put("tm-" + n, { mio: true })); pintar(true); }
+  else if (a === "actualizar") { const v = b; v.textContent = "Actualizando…"; v.disabled = true;
+    Promise.all([navigator.serviceWorker.getRegistrations().then(rs => Promise.all(rs.map(r => r.unregister()))), caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))))])
+      .finally(() => location.replace(location.pathname + "?r=" + Date.now())); }
   else if (a === "exportar") exportar();
   else if (a === "copiar") copiarTexto();
   else if (a === "revisar") {

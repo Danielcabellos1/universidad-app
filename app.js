@@ -881,5 +881,13 @@ if (!window.claude && typeof document !== "undefined" && document.body && docume
   const f = document.createElement("a"); f.className = "fab"; f.href = "https://claude.ai/code/project/chan_01UAmof4icC6rAHLvQthrQpD";
   f.target = "_blank"; f.rel = "noopener"; f.textContent = "Claude"; f.setAttribute("aria-label", "Pedir un cambio a Claude"); document.body.append(f);
 }
+// Desde el 20/12/2026 se estudia en la página de Claude (corrige dentro). Esta app solo avisa y ayuda a llevar el progreso.
+if (!window.claude && typeof document !== "undefined" && document.body && document.body.prepend) {
+  const m = document.createElement("div"); m.className = "mudanza";
+  m.innerHTML = '<b>Ahora estudias en tu página de Claude</b><span>Allí el profesor te corrige sin salir. Tus 30 temas ya están allí.</span><a class="btn" href="https://claude.ai/artifact/WRJoetNy17YLZY7dh2Xg6x" target="_blank" rel="noopener">Abrir mi página de Claude</a><button class="lnk" id="llevar">¿Has estudiado algo aquí hoy? Llévalo</button><small id="llevar-m"></small>';
+  document.body.prepend(m);
+  m.querySelector("#llevar").onclick = () => { const t = "Pasa este progreso de la app a mi página de Claude:\n" + copia();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { m.querySelector("#llevar-m").textContent = "Copiado. Pégalo en el chat de Claude que se abre."; window.open("https://claude.ai/code/project/chan_01UAmof4icC6rAHLvQthrQpD", "_blank", "noopener"); }, () => { m.querySelector("#llevar-m").textContent = "No he podido copiarlo. Usa Fuentes › Copiar el progreso como texto."; }); };
+}
 conectar();
 }

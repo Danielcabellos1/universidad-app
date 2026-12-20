@@ -31,7 +31,7 @@ async function conectar() {
   ["sample", "tts", "dictation", "downloads"].forEach(n => use(n).then(async v => { cap[n] = v; if (n === "sample" && v) { try { cap.web = !!(await v.limits()).webSearch; } catch (e) { } } suave(); }));
   const [db, user] = await Promise.all([use("db"), use("user")]);
   const uid = user ? await user.id() : null;
-  if (!db || !uid) { clearTimeout(t); mode = "local"; D = { ...lsRead(), ...D }; pintar(); return; }
+  if (!db || !uid) { clearTimeout(t); mode = "local"; D = { ...lsRead(), ...D }; copiaEnlace(); pintar(); return; }
   col = db.collection("data/users/" + uid);
   col.onSnapshot(s => {
     if (s.metadata.fromCache && mode !== "nube") return;
@@ -761,6 +761,17 @@ async function copiarTexto() {
   const p = $("#cs");
   try { await navigator.clipboard.writeText(copia()); p.textContent = "Copiado. Pégalo en una nota o un documento y guárdalo."; }
   catch (e) { p.textContent = "Este navegador no deja copiar. Prueba con «Descargar mi progreso»."; }
+}
+// Copia de seguridad dentro de un enlace (#copia=...). La parte tras # no sale del móvil.
+function copiaEnlace() {
+  const m = location.hash.match(/^#copia=([\w-]+)$/); if (!m) return;
+  try {
+    const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+    const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
+    if (j.app === "universidad-permanente" && j.datos && typeof j.datos === "object")
+      Object.keys(j.datos).filter(k => /^[\w-]{1,80}$/.test(k) && j.datos[k] && typeof j.datos[k] === "object").forEach(k => { D[k] = {}; put(k, j.datos[k]); });
+  } catch (e) { }
+  history.replaceState(null, "", location.pathname + location.search);
 }
 async function importar(file) {
   const p = $("#cs");

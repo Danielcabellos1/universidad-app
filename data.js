@@ -175,7 +175,7 @@ ia8: { c:"ia", t:"Cómo identificar un asistente de IA", min:8,
   q:[
     {q:"En un chat comercial que parece humano, ¿quién debe diseñar el sistema para informar?",o:["El proveedor","El visitante","Solo la primera persona que pregunte"],a:0,e:"La regla de diseño recae en el proveedor."},
     {q:"¿Cuándo debe llegar como tarde el aviso de que se interactúa con un sistema de IA?",o:["En la primera interacción","Al cerrar la cuenta","Al final del trimestre"],a:0,e:"Piensa en cuándo se inicia el contacto."},
-    {q:"¿Qué excepción al aviso de interacción con IA contempla el artículo 50.1 en un chat comercial?",o:["Que resulte evidente que es IA","Que haya pocas visitas","Que sea un chat gratuito"],a:0,e:"Importa qué resulta evidente para una persona razonablemente informada, atenta y perspicaz."}
+    {q:"¿Qué excepción al aviso de interacción con IA contempla el artículo 50.1 del Reglamento (UE) 2024/1689 de Inteligencia Artificial en un chat comercial?",o:["Que resulte evidente que es IA","Que haya pocas visitas","Que sea un chat gratuito"],a:0,e:"Importa qué resulta evidente para una persona razonablemente informada, atenta y perspicaz."}
   ] },
 
 en1: { c: "en", t: "I have done o I did: el error más español", min: 10,
@@ -254,17 +254,17 @@ en4: { c: "en", t: "Explain your AI project in English", min: 12,
 ci1: { c: "ci", t: "El permiso es lo que te separa de un delito", min: 10,
   pre: { q: "Entras en un sistema ajeno saltándote su protección, solo para mirar. En España…", o: ["Puede ser delito aunque no toques nada", "Es legal si no robas nada", "Es legal si luego avisas"], a: 0 },
   n: [
-    ["El artículo 197 bis castiga acceder sin autorización a un sistema de información vulnerando las medidas que lo protegen.", ["cp"]],
+    ["El artículo 197 bis del Código Penal (Ley Orgánica 10/1995) castiga acceder sin autorización a un sistema de información vulnerando las medidas que lo protegen.", ["cp"]],
     ["También castiga facilitar ese acceso a otra persona y quedarse dentro contra la voluntad de quien puede echarte.", ["cp"]],
     ["La pena va de seis meses a dos años de prisión.", ["cp"]],
     ["Interceptar transmisiones que no son públicas, sin permiso y con medios técnicos, se castiga con tres meses a dos años de prisión o con multa.", ["cp"]]
   ],
   ex: "Tu colega te deja su router para practicar: hay permiso. El vecino dejó la clave por defecto: no lo hay, aunque sea facilísimo.",
-  pro: ["En este ejercicio documenta quién autoriza, qué sistemas entran y en qué fechas. Es una forma de dejar constancia del permiso. El artículo 197 bis.1 se refiere a la autorización.", ["cp"]],
+  pro: ["En este ejercicio documenta quién autoriza, qué sistemas entran y en qué fechas. Es una forma de dejar constancia del permiso. El artículo 197 bis.1 del Código Penal se refiere a la autorización.", ["cp"]],
   pra: { x: "Redacta la autorización para vuestro laboratorio del local: quién autoriza, qué equipos entran, cuáles no y qué días. Que la firme el dueño de cada equipo. Después contrasta el artículo en el BOE.", m: 8, link: ["Código Penal en el BOE", "https://boe.es/eli/es/lo/1995/11/23/10/con"] },
   alt: "Un cerrajero y un ladrón usan la misma ganzúa. Al cerrajero lo ha llamado el dueño de la casa, y lo puede demostrar.",
   q: [
-    { q: "¿Qué condiciones contempla el artículo 197 bis.1 para el acceso no autorizado a un sistema?", o: ["Falta de autorización y saltarse la protección", "Usar un programa gratuito", "Hacerlo de noche"], a: 0, e: "Son los dos requisitos del primer apartado." },
+    { q: "¿Qué condiciones contempla el artículo 197 bis.1 del Código Penal para el acceso no autorizado a un sistema?", o: ["Falta de autorización y saltarse la protección", "Usar un programa gratuito", "Hacerlo de noche"], a: 0, e: "Son los dos requisitos del primer apartado." },
     { q: "Pasas a un amigo la forma de entrar en un sistema ajeno protegido. ¿Y tú?", o: ["También puedes responder: facilitar el acceso se castiga", "Nada, entró él", "Solo si cobraste"], a: 0, e: "El artículo incluye facilitar el acceso a otro." },
     { q: "Para dejar constancia del permiso y sus límites, ¿qué pedirías a la empresa?", o: ["Autorización por escrito con su alcance", "Permiso de palabra de un empleado", "Nada si es gratis"], a: 0, e: "Quién, qué y cuándo, por escrito." }
   ] },

@@ -63,14 +63,14 @@ function ampliar(U) {
 
   add('relacion','Contratación',21,'Reconocer una relación laboral','et','Arts. 1.1 y 8.1',
     'Un monitor cobra por clase. ¿Qué más necesitas saber para encuadrar su trabajo?',
-    'Busca trabajo voluntario y remunerado por cuenta ajena. Comprueba quién organiza y dirige la actividad. El artículo 8.1 presume que hay contrato si una persona presta un servicio por cuenta de otra, bajo su organización y dirección, a cambio de remuneración.',
+    'Busca trabajo voluntario y remunerado por cuenta ajena. Comprueba quién organiza y dirige la actividad. El artículo 8.1 del Estatuto de los Trabajadores presume que hay contrato si una persona presta un servicio por cuenta de otra, bajo su organización y dirección, a cambio de remuneración.',
     'Servicio voluntario|Retribución|Por cuenta ajena|Dirección de otro',
     'Una escuela vende las plazas, fija grupos y dirige las sesiones. Leo acepta impartirlas para ella a cambio de dinero. El conjunto de datos apunta a una relación laboral. Si solo supiéramos cuánto cobra Leo, faltaría estudiar cómo trabaja.',
     '¿Por qué el precio por sesión deja abierta la cuestión de quién dirige la actividad?',
     'Redacta una entrevista de cuatro preguntas para analizar el trabajo de un entrenador. Relaciona cada pregunta con un requisito legal.',
     '¿Qué hecho apunta a la dirección de otra persona?|La escuela decide cómo se trabaja|El monitor ha estudiado deporte|El monitor cobra por clase|Busca quién organiza el servicio y dicta las instrucciones.',
     'Solo consta un pago. ¿Qué queda por investigar?|Por cuenta de quién se trabaja y quién dirige|Si el pago es mensual o por clase|Si el monitor tiene título oficial|También hay servicios pagados cuya organización aún desconoces. Analiza el resto de requisitos.',
-    'Si se cumplen los hechos del artículo 8.1, ¿qué se presume?|La existencia de contrato laboral|La jornada completa|El carácter temporal del contrato|La presunción responde a si existe el vínculo. Su duración es otra cuestión.',
+    'Si se cumplen los hechos del artículo 8.1 del Estatuto de los Trabajadores, ¿qué se presume?|La existencia de contrato laboral|La jornada completa|El carácter temporal del contrato|La presunción responde a si existe el vínculo. Su duración es otra cuestión.',
     'Un centro vende las clases, dirige el trabajo y paga al monitor que acepta trabajar por cuenta del centro. ¿Qué encaja con estos hechos?|La presunción de relación laboral|Un arrendamiento de servicios civil|Un trabajo amistoso o de buena vecindad|Hay dirección, trabajo por cuenta ajena y pago por un servicio aceptado voluntariamente.');
 
   add('minimos','Contratación',24,'Detectar una cláusula perjudicial','et','Art. 3.1 a–c',
@@ -93,20 +93,20 @@ function ampliar(U) {
     '¿Por qué una cifra semanal no explica cómo se reparte el trabajo?',
     'Redacta la cláusula de horas de un monitor a tiempo parcial. Distingue cantidad, periodo y reparto. Deja marcada la comprobación del convenio.',
     '¿Qué debe acompañar al número de horas ordinarias?|La forma de distribuirlas|El salario por hora|La duración del contrato|Una cantidad no dice cuándo se trabaja. El reparto completa la información.',
-    'Falta la forma exigida. ¿Qué jornada se presume según el art. 12.4 a?|Completa|Media jornada|La mitad de la completa|La norma parte de la jornada completa cuando no se cumplen esos requisitos.',
+    'Falta la forma exigida. ¿Qué jornada se presume según el art. 12.4 a del Estatuto de los Trabajadores?|Completa|Media jornada|La mitad de la completa|La norma parte de la jornada completa cuando no se cumplen esos requisitos.',
     '¿Qué podría desvirtuar esa presunción?|Prueba suficiente de la jornada parcial|Que el trabajador no reclame|La mera preferencia de la empresa|Una presunción rebatible permite acreditar los hechos contrarios.',
     'El contrato detalla el reparto, pero omite el número de horas ordinarias. ¿Está completa la información exigida?|Falta la cantidad de horas|Basta identificar los días|Solo importa la retribución|La distribución y la cantidad son dos exigencias distintas.');
 
   add('causa','Contratación',26,'Justificar la duración temporal','et','Art. 15.1–2 y art. 16.1',
     'Un club quiere contratar a alguien «hasta junio». ¿Qué dato falta para justificar esa duración?',
-    'La regla de partida es el contrato indefinido. El artículo 15 contempla circunstancias de la producción o sustitución. Hay que precisar la causa, los hechos y su conexión con el plazo. Un aumento ocasional e imprevisible puede crear un desajuste temporal si queda fuera del artículo 16.1.',
+    'La regla de partida es el contrato indefinido. El artículo 15 del Estatuto de los Trabajadores contempla circunstancias de la producción o sustitución. Hay que precisar la causa, los hechos y su conexión con el plazo. Un aumento ocasional e imprevisible puede crear un desajuste temporal si queda fuera del artículo 16.1 del mismo Estatuto.',
     'Hecho concreto|Necesidad temporal|Causa admitida|Plazo justificado',
     'El cierre inesperado de otra pista desvía alumnos durante dos semanas. El club documenta las nuevas reservas y la falta puntual de personal. La reapertura prevista explica las dos semanas. Aún debe comprobar que la necesidad no sea de temporada.',
     '¿Por qué la fecha de reapertura ayuda más que la expresión «mucho trabajo»?',
     'Escribe tres líneas para justificar un refuerzo ficticio. Separa el hecho, la falta de personal y la duración. Cambia el caso para que se repita cada verano.',
     '¿Qué duración se presume de partida?|Indefinida|Un trimestre|Solo la temporada|El límite temporal necesita una causa legal que se pueda explicar.',
     '¿Qué falta si solo pone «refuerzo hasta junio»?|Hechos concretos y su relación con el plazo|Una fecha de cierre|La firma del trabajador|Poner fin en el calendario no explica por qué la necesidad termina ese día.',
-    '¿Qué supuesto exige estudiar el artículo 16.1 antes de atribuirlo a un pico imprevisible?|Una actividad estacional recurrente|Una baja con reserva de puesto|Un cierre imprevisto de otra pista|La repetición de temporada es una pista para examinar el fijo discontinuo.',
+    '¿Qué supuesto exige estudiar el artículo 16.1 del Estatuto de los Trabajadores antes de atribuirlo a un pico imprevisible?|Una actividad estacional recurrente|Una baja con reserva de puesto|Un cierre imprevisto de otra pista|La repetición de temporada es una pista para examinar el fijo discontinuo.',
     'Un cierre imprevisto causa un exceso puntual de demanda. ¿Qué dato justifica mejor el plazo del refuerzo?|Cuándo se reabrirá y cesará el exceso|Los alumnos del año pasado|El presupuesto anual del club|Relaciona la duración de la necesidad con un hecho comprobable.');
 
   add('sustitucion','Contratación',26,'Planificar el relevo de una persona','et','Art. 15.3, primer párrafo',
@@ -129,7 +129,7 @@ function ampliar(U) {
     '¿Por qué importa separar el contrato del aviso de incorporación?',
     'Redacta un llamamiento ficticio con fecha, hora, lugar y condiciones. Anota cómo comprobarías la recepción y el criterio de orden.',
     '¿Qué duración tiene el vínculo fijo discontinuo?|Indefinida|Solo la primera campaña|Quince días|El trabajo tiene periodos de actividad. El vínculo puede continuar entre ellos.',
-    'Si el convenio no fija criterios, ¿qué instrumento señala el art. 16.3?|Acuerdo de empresa|La decisión del empresario|El contrato de cada persona|La norma sitúa el acuerdo de empresa en defecto del convenio.',
+    'Si el convenio no fija criterios, ¿qué instrumento señala el art. 16.3 del Estatuto de los Trabajadores?|Acuerdo de empresa|La decisión del empresario|El contrato de cada persona|La norma sitúa el acuerdo de empresa en defecto del convenio.',
     '¿Qué debe permitir el medio de aviso?|Dejar constancia de la notificación|Que lo elija cada trabajador|Prescindir de la antelación|Necesitas poder acreditar que se notificó debidamente la incorporación.',
     'Se avisa con tiempo y consta la entrega, pero el texto dice solo «pronto». ¿Qué falta?|Condiciones precisas de incorporación|La firma del trabajador en el aviso|Una nueva causa de temporalidad|Probar la entrega cubre el medio. Aún hay que concretar cómo será la vuelta.');
 
@@ -142,8 +142,8 @@ function ampliar(U) {
     'Cuadra dos turnos consecutivos de un entrenador adulto. Indica el descanso entre ambos y las pausas internas con la regla general.',
     'En el régimen general, ¿cuándo puede volver quien acaba a las 21 h?|A las 9 h del día siguiente|A las 8 h del día siguiente|A las 7 h del día siguiente|Suma tres horas hasta medianoche y otras nueve para completar doce.',
     'Un adulto trabaja siete horas continuadas. ¿Qué pausa mínima establece esta regla?|15 minutos|10 minutos|Ninguna|Las siete horas cruzan el umbral de seis. Hay que prever un cuarto de hora como mínimo.',
-    '¿Cuándo computa la pausa como trabajo efectivo según el art. 34.4?|Cuando lo fija convenio o contrato|Siempre, por ley|Nunca cuenta como trabajo|Distingue el derecho a descansar de cómo se computa el tiempo.',
-    'Un adulto trabaja exactamente seis horas continuadas. Sin mejoras pactadas, ¿se activa la pausa general por duración del art. 34.4?|No se supera el umbral|Sí, al alcanzar seis|Sí, al alcanzar cinco|El artículo exige exceder las seis horas en este supuesto.');
+    '¿Cuándo computa la pausa como trabajo efectivo según el art. 34.4 del Estatuto de los Trabajadores?|Cuando lo fija convenio o contrato|Siempre, por ley|Nunca cuenta como trabajo|Distingue el derecho a descansar de cómo se computa el tiempo.',
+    'Un adulto trabaja exactamente seis horas continuadas. Sin mejoras pactadas, ¿se activa la pausa general por duración del art. 34.4 del Estatuto de los Trabajadores?|No se supera el umbral|Sí, al alcanzar seis|Sí, al alcanzar cinco|El artículo exige exceder las seis horas en este supuesto.');
 
   add('salario','Condiciones de trabajo',30,'Separar salario y reembolso','et','Art. 26.1–2',
     'El club te abona una clase y devuelve el billete de tren de un viaje de trabajo. ¿Todo es salario?',
@@ -166,7 +166,7 @@ function ampliar(U) {
     'Compara el bruto anual de una oferta de 12 pagos con otra de 14. Especifica el importe de cada extra y el supuesto de convenio utilizado.',
     '¿Dónde buscas la cuantía de las extras?|En el convenio colectivo|En el Estatuto de los Trabajadores|En el contrato, siempre|El número de pagas no fija el importe. Consulta el convenio.',
     'Dos extras de 720 € cada una se reparten en doce meses. ¿Cuánto se añade al mes?|120 €|60 €|144 €|La bolsa anual suma 1.440 €. Divide esa bolsa entre doce meses.',
-    '¿Qué instrumento puede acordar el prorrateo según el art. 31?|El convenio colectivo|La decisión unilateral del director|El contrato individual|Comprueba la regla colectiva antes de calcular el reparto.',
+    '¿Qué instrumento puede acordar el prorrateo según el art. 31 del Estatuto de los Trabajadores?|El convenio colectivo|La decisión unilateral del director|El contrato individual|Comprueba la regla colectiva antes de calcular el reparto.',
     'Cada mensualidad de 1.300 € ya incluye el prorrateo. Sin otros conceptos, ¿cuánto se cobra en un año completo?|15.600 €|18.200 €|13.000 €|Multiplica por doce. Volver a sumar dos extras duplicaría su importe.');
 
   add('representacion','Condiciones de trabajo',31,'Elegir la representación del centro','et','Arts. 62.1 y 63.1',
@@ -200,21 +200,21 @@ function ampliar(U) {
     'Una entrenadora se lesiona al colocar conos en la pista durante su turno. Concurren tiempo y lugar. Parte de la presunción y comprueba si hay datos que la desvirtúen. Si ocurre durante el trayecto, analiza ese supuesto por separado.',
     '¿Por qué quedar fuera de la presunción no basta para descartar el origen laboral?',
     'Redacta dos supuestos sobre una entrenadora por cuenta ajena. Uno ocurre en el campo y otro en el trayecto directo a trabajar. Indica qué hechos comprobarías.',
-    '¿Qué combinación activa la presunción del apartado 3?|Tiempo y lugar de trabajo|Solo el lugar de trabajo|Solo el tiempo de trabajo|Comprueba conjuntamente cuándo y dónde sucede la lesión.',
+    '¿Qué combinación activa la presunción del art. 156.3 de la Ley General de la Seguridad Social?|Tiempo y lugar de trabajo|Solo el lugar de trabajo|Solo el tiempo de trabajo|Comprueba conjuntamente cuándo y dónde sucede la lesión.',
     '¿La presunción admite prueba en contrario?|Sí|Nunca|Solo si la lesión es leve|La presunción es el punto de partida y puede desvirtuarse con prueba.',
-    '¿Dónde se recoge específicamente el viaje al trabajo?|Art. 156.2 a|Solo en la presunción del apartado 3|Queda siempre excluido|El trayecto de ida o vuelta tiene previsión expresa independiente.',
-    'Una lesión ocurre en tiempo y lugar de trabajo sin datos que contradigan el vínculo. ¿Qué razonamiento corresponde?|Aplicar la presunción laboral|Exigir que sea un viaje de ida|Descartarla por ocurrir en el centro|Se dan juntos los dos hechos en que se apoya el apartado 3.');
+    '¿Dónde se recoge específicamente el viaje al trabajo?|Art. 156.2 a de la Ley General de la Seguridad Social|Solo en la presunción del art. 156.3|Queda siempre excluido|El trayecto de ida o vuelta tiene previsión expresa independiente.',
+    'Una lesión ocurre en tiempo y lugar de trabajo sin datos que contradigan el vínculo. ¿Qué razonamiento corresponde?|Aplicar la presunción laboral|Exigir que sea un viaje de ida|Descartarla por ocurrir en el centro|Se dan juntos los dos hechos en que se apoya el art. 156.3 de la Ley General de la Seguridad Social.');
 
   add('enfermedad','Salud laboral',60,'Diferenciar enfermedad y accidente','ss','Arts. 156.2 e y 157',
     '¿Qué investigarías si una dolencia relacionada con el trabajo no encaja en el cuadro de enfermedades profesionales?',
-    'Para reconocer una enfermedad profesional del artículo 157, contrasta enfermedad, actividad y agente con el cuadro oficial y comprueba su relación con el trabajo. Si una enfermedad queda fuera, el artículo 156.2 e permite tratarla como accidente cuando se prueba que su causa exclusiva fue el trabajo.',
+    'Para reconocer una enfermedad profesional del artículo 157 de la Ley General de la Seguridad Social, contrasta enfermedad, actividad y agente con el cuadro oficial y comprueba su relación con el trabajo. Si una enfermedad queda fuera, el artículo 156.2 e de la Ley General de la Seguridad Social permite tratarla como accidente cuando se prueba que su causa exclusiva fue el trabajo.',
     'Enfermedad|Actividad y agente|Contrasta el cuadro|Si queda fuera, 156.2 e',
     'Un supuesto de examen indica que la dolencia queda fuera del cuadro y que se acredita el trabajo como causa exclusiva. Aplica la vía del accidente de trabajo. Si el caso solo menciona una coincidencia temporal, falta probar esa causa.',
     '¿Por qué una coincidencia de fechas no prueba por sí sola la causa exclusiva?',
     'Construye un cuadro comparativo de ambas vías. Añade el dato que pedirías si el enunciado solo mencionase la profesión.',
     'Además de la enfermedad y la actividad, ¿qué debes contrastar con el cuadro?|El agente causante|La categoría profesional|La duración de la baja|El cuadro vincula la enfermedad con actividades y elementos o sustancias concretos.',
-    'Fuera del art. 157, ¿qué exige el art. 156.2 e?|Probar causa laboral exclusiva|Que aparezca durante la jornada|Que la empresa lo reconozca|La coincidencia con el empleo no acredita por sí sola el origen exclusivo.',
-    '¿Qué categoría contempla esa vía del art. 156.2 e?|Accidente de trabajo|Permiso retribuido|Enfermedad profesional automática|Localiza el artículo. Es una de las situaciones que la ley incluye como accidente.',
+    'Fuera del art. 157 de la Ley General de la Seguridad Social, ¿qué exige su art. 156.2 e?|Probar causa laboral exclusiva|Que aparezca durante la jornada|Que la empresa lo reconozca|La coincidencia con el empleo no acredita por sí sola el origen exclusivo.',
+    '¿Qué categoría contempla esa vía del art. 156.2 e de la Ley General de la Seguridad Social?|Accidente de trabajo|Permiso retribuido|Enfermedad profesional automática|Localiza el artículo. Es una de las situaciones que la ley incluye como accidente.',
     'Una dolencia queda fuera del cuadro y solo consta que apareció al empezar a trabajar. ¿Qué falta para aplicar el 156.2 e?|Acreditar que el trabajo fue la causa exclusiva|Demostrar que el contrato es indefinido|Que la baja dure más de un mes|La fecha aporta contexto, pero no prueba la causa exclusiva.');
 
   add('prioridad','Prevención',61,'Priorizar la protección colectiva','prl','Art. 15.1 a–c y h',
@@ -237,7 +237,7 @@ function ampliar(U) {
     '¿Por qué una fecha de cierre prevista no demuestra que la acción se ejecutó?',
     'Crea una ficha preventiva para la escuela. Incluye la medida, el plazo, la persona responsable, los medios y cómo verificarás su ejecución.',
     'En una acción que ya tiene plazo y medios, ¿qué falta asignar?|Quién responde de ella|La firma de cada trabajador|Una nueva evaluación de riesgos|Una fecha no ejecuta la medida. Alguien debe asumir la responsabilidad.',
-    '¿Qué recursos pide concretar el artículo?|Humanos y materiales|Solo los económicos|Solo los equipos de protección individual|Piensa en quién hará la tarea y qué necesitará para hacerla.',
+    '¿Qué recursos pide concretar el art. 16.2 b de la Ley de Prevención de Riesgos Laborales?|Humanos y materiales|Solo los económicos|Solo los equipos de protección individual|Piensa en quién hará la tarea y qué necesitará para hacerla.',
     '¿Cómo se comprueba la ejecución?|Con seguimiento continuo|Archivando el plan al firmarlo|Revisándolo solo tras un accidente|Planificar y verificar son pasos diferentes. Hay que controlar lo que se lleva a cabo.',
     'El responsable y los medios están definidos. La única fecha dice «algún día». ¿Qué debes concretar?|El plazo de ejecución|Una nueva evaluación|El presupuesto del año siguiente|La acción necesita un plazo que permita comprobar su cumplimiento.');
 
@@ -251,7 +251,7 @@ function ampliar(U) {
     '¿Qué cambia si se invita a las familias?|Debe considerarse la presencia de personas ajenas|Basta avisar a las familias de las salidas|Solo cuentan los empleados|El análisis debe contemplar también a quienes pueden visitar el lugar.',
     '¿Basta nombrar a una persona sin comprobar su preparación?|Hay que comprobar formación, número y medios|Basta el nombramiento|Basta una lista de teléfonos|Una designación sirve si el equipo tiene capacidad y medios suficientes.',
     '¿Con quién se organizan las relaciones necesarias para responder a emergencias?|Servicios externos de apoyo|Solo la plantilla propia|Solo la dirección del centro|La respuesta puede requerir asistencia urgente, salvamento o lucha contra incendios.',
-    '¿Qué conjunto de medidas exige considerar el art. 20?|Primeros auxilios, incendios y evacuación|Primeros auxilios, formación y vigilancia de la salud|Evacuación, protección individual y señalización|Piensa en qué respuesta habría que preparar ante una emergencia en el centro.');
+    '¿Qué conjunto de medidas exige considerar el art. 20 de la Ley de Prevención de Riesgos Laborales?|Primeros auxilios, incendios y evacuación|Primeros auxilios, formación y vigilancia de la salud|Evacuación, protección individual y señalización|Piensa en qué respuesta habría que preparar ante una emergencia en el centro.');
 
   U.N.fol = ['perfil','relacion','parcial','descanso','umbral','plan'].map(id => U.L['fol_'+id].q[0]);
 
@@ -607,10 +607,10 @@ function ampliar(U) {
     el3: 'Un técnico no intenta averiguar cuánto daño tiene la batería. Ante la sospecha, primero deja de usar el aparato y después decide quién lo repara. Nunca al revés.',
     fol_perfil: 'Un orientador no abre el catálogo de cursos hasta tener el perfil. Primero anota qué sabe hacer la persona, qué le falta y qué la limita. Cada acción del itinerario debe responder a una de esas tres notas.',
     fol_equipo: 'Quien dirige bien una revisión empieza por la meta que se fijó, no por quién falló. Compara lo previsto con lo ocurrido y cierra con un cambio que se pueda medir la próxima vez.',
-    fol_relacion: 'Un laboralista no se queda con el nombre del contrato ni con la forma de pago. Comprueba los cuatro requisitos uno a uno: voluntario, retribuido, por cuenta ajena y bajo dirección de otro. Si están todos, parte de la presunción del art. 8.1.',
+    fol_relacion: 'Un laboralista no se queda con el nombre del contrato ni con la forma de pago. Comprueba los cuatro requisitos uno a uno: voluntario, retribuido, por cuenta ajena y bajo dirección de otro. Si están todos, parte de la presunción del art. 8.1 del Estatuto de los Trabajadores.',
     fol_minimos: 'Antes de opinar, un experto localiza la norma y el convenio que se aplican a ese puesto. Después compara concepto con concepto y periodo con periodo. La firma del trabajador no entra en el cálculo.',
     fol_parcial: 'Ante un contrato parcial, un experto busca dos datos separados: cuántas horas y cómo se reparten. Si falta alguno, parte de la jornada completa y se pregunta qué prueba podría demostrar lo contrario.',
-    fol_causa: 'Un experto lee un contrato temporal buscando el hecho, no la fecha. Pregunta qué ocurrió, por qué es pasajero y por qué termina ese día. Si se repite cada año, lo lleva al art. 16.1 antes que al 15.',
+    fol_causa: 'Un experto lee un contrato temporal buscando el hecho, no la fecha. Pregunta qué ocurrió, por qué es pasajero y por qué termina ese día. Si se repite cada año, lo lleva al art. 16.1 del Estatuto de los Trabajadores antes que al 15.',
     fol_sustitucion: 'Quien planifica un relevo calcula primero los días de traspaso que hacen falta de verdad. Solo después mira el tope de 15. El tope limita, no da derecho a agotarlo.',
     fol_temporada: 'Un experto separa dos documentos: el contrato fijo discontinuo y cada llamamiento. Del llamamiento comprueba tres cosas: que siga el criterio del convenio, que concrete la vuelta y que quede constancia de la recepción.',
     fol_descanso: 'Un experto dibuja una línea de tiempo con el fin de un turno y el inicio del siguiente y cuenta las horas. Luego, por separado, mira la duración de cada turno para la pausa interna. Nunca mezcla los dos descansos.',

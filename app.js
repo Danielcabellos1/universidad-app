@@ -57,7 +57,9 @@ function lec(id) {
 }
 function cola(c) { const esc = Object.keys(U.L).filter(k => U.L[k].c === c), gen = temas(c).filter(t => t.id && !U.L[t.id]).map(t => t.id); return [...esc, ...gen]; }
 const est = id => G("l-" + id), ok = id => !!est(id).ok;
-const sig = (c, no = []) => cola(c).find(id => !ok(id) && !no.includes(id));
+const misTemas = () => Object.keys(D).filter(k => /^tm-\d+$/.test(k) && D[k].mio).map(k => +k.slice(3));
+const sig = (c, no = []) => { const q = cola(c).filter(id => !ok(id) && !no.includes(id)), m = c === "fol" ? misTemas() : [];
+  return (m.length && q.find(id => m.includes(lec(id).topic))) || q[0]; };
 const deben = () => Object.keys(D).filter(k => k.startsWith("l-") && D[k].ok && (D[k].extra || (D[k].refuerzo && D[k].refuerzo <= hoy()) || (D[k].due && D[k].due <= hoy()))).map(k => k.slice(2)).filter(lec);
 const hechas = () => Object.keys(D).filter(k => k.startsWith("l-") && D[k].ok).map(k => k.slice(2)).filter(lec);
 const semana = () => G("w-" + lunes()).min || {};
@@ -449,7 +451,8 @@ const V = {
       <div class="time">${Object.keys(rot).map(k=>`<button data-a="tiempo" data-id="${k}" aria-pressed="${String(t)===k}">${rot[k]}</button>`).join("")}</div>
       ${t==="oir" && pl.length ? `<ul class="rows">${pl.map(id=>`<li>${badge(lec(id).c)}<span>${esc(lec(id).t)}</span></li>`).join("")}</ul><button class="btn" data-a="oir" ${hayVoz()?"":"disabled"}>${hayVoz()?"Escuchar":"Audio no disponible"}</button>`
       : s.length ? `<ul class="rows">${s.map(x=>`<li>${badge(x.a==="leccion"?lec(x.id).c:x.a==="nivel"?x.id:x.a)}<span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="mut sm">${x.m} min</span></li>`).join("")}</ul>
-      <button class="btn" data-a="empezar">Empezar sesión ${icon('arrow')}</button>`
+      <button class="btn" data-a="empezar">Empezar sesión ${icon('arrow')}</button>
+      <button class="btn sec" data-a="ir" data-id="carreras" style="margin-top:10px">Elegir yo qué estudiar</button>`
       : '<p>Has terminado las lecciones disponibles.</p><button class="btn" data-a="ir" data-id="carreras">Ver carreras</button>'}
       </section>
       <aside class="card panel"><div class="split"><h2>Esta semana</h2><span class="mut sm">Desde el ${fdate(lunes())}</span></div>
@@ -506,16 +509,22 @@ const V = {
     app.innerHTML = `<div class="les">${cab()}<h1>Mi dossier de FOL</h1><p>Prepara una escuela de porteros ficticia. Revisa cada ficha. ¿Incluye un hecho, una fuente, una decisión y una alternativa?</p>
     ${cola("fol").map(id=>`<article class="ent"><h2>${esc(lec(id).t)}</h2><p class="ficha">${esc(est(id).txt||"Sin práctica guardada")}</p>${respaldo(lec(id).q[0])}<button class="lnk" data-a="leccion" data-id="${id}">Abrir lección</button></article>`).join("")}</div>`;
   },
-  temario() {
-    const O = window.Oposicion, cuenta = {sin:0,estudio:0,dominado:0};
-    const filas = O.temas.map(t => { const e = estadoTema(t.n); cuenta[e.k]++; return {...t, e}; });
+  temario(f) {
+    const O = window.Oposicion, cuenta = {sin:0,estudio:0,dominado:0}, mios = misTemas(), META = 30;
+    const filas = O.temas.map(t => { const e = estadoTema(t.n); cuenta[e.k]++; return {...t, e, mio: mios.includes(t.n)}; }).filter(t => f !== "mios" || t.mio);
+    const conLecciones = [...new Set(Object.values(U.L).filter(l => l.c === "fol" && l.topic).map(l => l.topic))];
     const pct = k => Math.round(100*cuenta[k]/O.temas.length);
     app.innerHTML = `<div class="les">${cab()}<p class="eyebrow">Oposición FOL</p><h1>Los 69 temas</h1>
+      <div class="agenda"><b>Mis temas: ${mios.length} de ${META}</b>
+      <p class="sm mut">Marca «Lo estudio» en los ${META} temas que vas a preparar. El tribunal saca 4 al azar y eliges uno: con ${META} temas, 9 de cada 10 veces sale alguno tuyo. Tu sesión de FOL irá primero a tus temas.</p>
+      ${mios.length < conLecciones.length ? `<button class="lnk" data-a="marcar-lecciones">Marcar los ${conLecciones.length} que ya tienen lecciones</button>` : ""}
+      <button class="lnk" data-a="ir" data-id="${f === "mios" ? "temario" : "temario--mios"}">${f === "mios" ? "Ver los 69" : "Ver solo mis temas"}</button></div>
       <p>Marca cómo llevas cada tema. Las lecciones de la web solo cubren algunos. Los títulos están abreviados: el texto oficial es el del <a href="${link(U.SRC.temario.u)}" target="_blank" rel="noopener">temario del BOE</a>.</p>
       <div class="balance"><span>Dominados <b>${cuenta.dominado}</b></span><span>En estudio <b>${cuenta.estudio}</b></span><span>Sin empezar <b>${cuenta.sin}</b></span></div>
       <div class="mapa-barra" role="img" aria-label="${cuenta.dominado} dominados, ${cuenta.estudio} en estudio y ${cuenta.sin} sin empezar"><i class="dom" style="width:${pct("dominado")}%"></i><i class="est" style="width:${pct("estudio")}%"></i></div>
-      ${O.bloques.map(([desde,nombre]) => `<section class="sub"><h3>${esc(nombre)}</h3>${filas.filter(t=>t.b===nombre).map(t => `
+      ${O.bloques.filter(([,nombre]) => filas.some(t=>t.b===nombre)).map(([desde,nombre]) => `<section class="sub"><h3>${esc(nombre)}</h3>${filas.filter(t=>t.b===nombre).map(t => `
         <div class="tema"><button class="top2" data-a="ir" data-id="desarrollo--${t.n}"><span><b>${t.n}.</b> ${esc(t.t)}</span><small>${t.e.lecciones ? t.e.hechas+"/"+t.e.lecciones+" lecciones · " : ""}${t.e.intentos ? t.e.intentos+(t.e.intentos===1?" desarrollo":" desarrollos") : "Sin desarrollar"}</small></button>
+        <label class="chk mio"><input type="checkbox" id="mi-${t.n}" ${t.mio?"checked":""}><span>Lo estudio</span></label>
         <label class="sr" for="et-${t.n}">Estado del tema ${t.n}</label><select id="et-${t.n}" class="estado ${t.e.k}">${[["sin","Sin empezar"],["estudio","En estudio"],["dominado","Dominado"]].map(([k,n])=>`<option value="${k}" ${t.e.k===k?"selected":""}>${n}</option>`).join("")}</select></div>`).join("")}</section>`).join("")}</div>`;
   },
   desarrollo(n) {
@@ -817,6 +826,7 @@ document.addEventListener("click", e => {
   else if (["leccion", "nivel", "prep", "examen", "repaso"].includes(a)) ir(a + "--" + id);
   else if (a === "oir") ir("oir");
   else if (a === "epub") libro();
+  else if (a === "marcar-lecciones") { new Set(Object.values(U.L).filter(l => l.c === "fol" && l.topic).map(l => l.topic)).forEach(n => put("tm-" + n, { mio: true })); pintar(true); }
   else if (a === "exportar") exportar();
   else if (a === "copiar") copiarTexto();
   else if (a === "revisar") {
@@ -827,6 +837,7 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   const t = e.target, m = /^([cdn])-(p\w+)$/.exec(t.id || "");
   if (t.id === "imp" && t.files?.[0]) { importar(t.files[0]); t.value = ""; return; }
+  if (/^mi-\d+$/.test(t.id || "")) { put("tm-" + t.id.slice(3), { mio: t.checked }); pintar(true); return; }
   if (/^et-\d+$/.test(t.id || "")) { put("tm-" + t.id.slice(3), { estado: t.value }); pintar(true); return; }
   if (t.id === "floja") { put("pref", { floja: t.checked ? lunes() : "" }); pintar(true); }
   else if (m) { if (m[1] === "c") { put("e-" + m[2], { ok: t.checked }); pintar(true); } else if (m[1] === "d" && t.value) { put("e-" + m[2], { d: t.value }); pintar(true); } else if (m[1] === "n") put("e-" + m[2], { txt: t.value.slice(0, 8000) }); }

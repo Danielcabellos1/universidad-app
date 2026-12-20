@@ -861,5 +861,10 @@ function pintar(quieto) {
 addEventListener("hashchange", () => { callar(); if (mode !== "carga") pintar(); });
 addEventListener("claude:export", e => { try { e.detail.setRows("#app", Object.keys(U.L).map(k => ({ Lección: U.L[k].t, Carrera: CAR[U.L[k].c].n, Estado: P.nivel(est(k)) }))); } catch (x) { } });
 window.__uni = { get D() { return D; }, sesion, put, pintar };
+// En la app instalada: botón fijo para pedir cambios a Claude en el chat del proyecto.
+if (!window.claude && typeof document !== "undefined" && document.body && document.body.append) {
+  const f = document.createElement("a"); f.className = "fab"; f.href = "https://claude.ai/code/project/chan_01UAmof4icC6rAHLvQthrQpD";
+  f.target = "_blank"; f.rel = "noopener"; f.textContent = "Claude"; f.setAttribute("aria-label", "Pedir un cambio a Claude"); document.body.append(f);
+}
 conectar();
 }

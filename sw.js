@@ -1,6 +1,6 @@
 // Guarda la app en el móvil para que funcione sin conexión.
 // Cambia VERSION al publicar una mejora: el móvil descarga la nueva al abrir la app con internet.
-const VERSION = 'up-2026-12-20h';
+const VERSION = 'up-2026-12-20i';
 const ARCHIVOS = ['./', './index.html', './estudio.css', './ampliacion.js', './data.js', './epub.js',
   './practica.js', './oposicion.js', './app.js', './jszip.min.js', './manifest.webmanifest',
   './iconos/icono-192.png', './iconos/icono-512.png'];

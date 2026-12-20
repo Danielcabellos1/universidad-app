@@ -779,7 +779,7 @@ function copiaEnlace() {
     const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
     const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(b, c => c.charCodeAt(0))));
     if (j.app === "universidad-permanente" && j.datos && typeof j.datos === "object")
-      Object.keys(j.datos).filter(k => /^[\w-]{1,80}$/.test(k) && j.datos[k] && typeof j.datos[k] === "object").forEach(k => { D[k] = {}; put(k, j.datos[k]); });
+      Object.keys(j.datos).filter(k => /^[\w-]{1,80}$/.test(k) && j.datos[k] && typeof j.datos[k] === "object").forEach(k => { if (!j.mezclar) D[k] = {}; put(k, j.datos[k]); });
   } catch (e) { }
   history.replaceState(null, "", location.pathname + location.search);
 }
